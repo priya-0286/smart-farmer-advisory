@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Government Schemes - AgroVision</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function searchSchemes() {
+            let input = document.getElementById("stateInput").value.toLowerCase();
+            let cards = document.getElementsByClassName("scheme-card");
+
+            for (let i = 0; i < cards.length; i++) {
+                let state = cards[i].getAttribute("data-state").toLowerCase();
+                if (state.includes(input) || input === "") {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌾 AgroVision</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+    </ul>
+</nav>
+
+<div class="page" style="max-width:900px;">
+
+    <h2>Government Schemes for Farmers</h2>
+
+    <!-- Search -->
+    <input type="text" id="stateInput" 
+           placeholder="Search by State (Example: Madhya Pradesh)"
+           onkeyup="searchSchemes()">
+
+    <!-- CENTRAL SCHEMES -->
+
+    <div class="scheme-card" data-state="All India">
+        <h3>PM-KISAN</h3>
+        <p>₹6000 per year income support to farmers.</p>
+        <small>Available: All India</small>
+    </div>
+
+    <div class="scheme-card" data-state="All India">
+        <h3>PM Fasal Bima Yojana (PMFBY)</h3>
+        <p>Crop insurance for natural calamities.</p>
+        <small>Available: All India</small>
+    </div>
+
+    <div class="scheme-card" data-state="All India">
+        <h3>Kisan Credit Card (KCC)</h3>
+        <p>Low interest agricultural loans.</p>
+        <small>Available: All India</small>
+    </div>
+
+    <div class="scheme-card" data-state="All India">
+        <h3>Soil Health Card Scheme</h3>
+        <p>Free soil testing & fertilizer guidance.</p>
+        <small>Available: All India</small>
+    </div>
+
+    <div class="scheme-card" data-state="All India">
+        <h3>e-NAM</h3>
+        <p>Online national agricultural market platform.</p>
+        <small>Available: All India</small>
+    </div>
+
+    <!-- MADHYA PRADESH SCHEMES -->
+
+    <div class="scheme-card" data-state="Madhya Pradesh">
+        <h3>Mukhyamantri Kisan Kalyan Yojana</h3>
+        <p>Financial assistance for MP farmers.</p>
+        <small>Available: Madhya Pradesh</small>
+    </div>
+
+    <div class="scheme-card" data-state="Madhya Pradesh">
+        <h3>Bhavantar Bhugtan Yojana</h3>
+        <p>Price difference compensation support.</p>
+        <small>Available: Madhya Pradesh</small>
+    </div>
+
+</div>
+
+</body>
+</html>

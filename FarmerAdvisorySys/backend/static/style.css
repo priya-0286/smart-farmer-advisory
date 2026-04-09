@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f5efe6; /* nude */
+    color: #0b1120;
+}
+
+/* NAVBAR */
+.navbar {
+    background: linear-gradient(90deg, #0b1120, #0f172a);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #22c55e;
+}
+
+/* ONE LINE MENU */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #e5e7eb;
+    font-weight: 500;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* UNDERLINE HOVER EFFECT */
+.navbar ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #22c55e;
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+.navbar ul li a:hover {
+    color: #60a5fa;
+}
+
+/* HERO SECTION */
+.hero {
+    padding: 90px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #2563eb, #22c55e);
+    color: white;
+    border-radius: 0 0 60px 60px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+/* BUTTONS */
+.btn {
+    margin-top: 25px;
+    padding: 14px 30px;
+    border-radius: 40px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-blue {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-green {
+    background: #22c55e;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* FEATURE CARDS */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 60px;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+/* PAGE CONTAINER */
+.page {
+    max-width: 450px;
+    margin: 70px auto;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.page h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2563eb;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid #cbd5f5;
+}
+
+/* RESULT BOX */
+.result {
+    margin-top: 15px;
+    background: #ecfeff;
+    padding: 15px;
+    border-radius: 15px;
+}
+/* GOVERNMENT SCHEMES CARDS */
+.scheme-card {
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.scheme-card:hover {
+    transform: translateY(-5px);
+}
+
+.scheme-card h3 {
+    color: #22c55e;
+    margin-bottom: 8px;
+}
+
+.scheme-card small {
+    color: #475569;
+}

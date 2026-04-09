@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">AgroVision</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+    </ul>
+</nav>
+
+<div class="page">
+    <h2>Disease Prediction</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Select Crop</label>
+        <select name="crop" required>
+            <option value="">-- Select Crop --</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Potato">Potato</option>
+            <option value="Rice">Rice</option>
+            <option value="Corn">Corn</option>
+            <option value="Wheat">Wheat</option>
+        </select>
+    
+        <input type="file" name="image" required>
+    
+        <button type="submit">Predict Disease</button>
+    </form>
+    
+    {% if uploaded_image %}
+        <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" width="300">
+    {% endif %}
+    
+    {% if prediction %}
+        <h3>Predicted Disease: {{ prediction }}</h3>
+
+        {% if confidence %}
+            <p>Confidence: {{ confidence }}%</p>
+        {% endif %}
+    {% endif %}
+
+    <!-- ===================== -->
+    <!-- TREATMENT SUGGESTION -->
+    <!-- ===================== -->
+
+    {% if fertilizer %}
+    
+    <div class="treatment-box">
+
+        <h3>Treatment Recommendation</h3>
+
+        <p><b>Fertilizer / Chemical:</b> {{ fertilizer }}</p>
+
+        <p><b>Organic Treatment:</b> {{ organic }}</p>
+
+        <p><b>Prevention Tips:</b> {{ prevention }}</p>
+
+        <p><b>Pesticide Recommendation:</b> {{ pesticide }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

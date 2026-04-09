@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">AgroVision</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+    </ul>
+</nav>
+
+<div class="page">
+    <h2>AgroBot – Farmer Assistant</h2>
+
+    <div class="result">
+        <strong>AgroBot:</strong><br>
+        {{ response }}
+    </div>
+
+    <form method="POST" action="/chatbot">
+        <input type="text" name="user_input" placeholder="Type your question here" required>
+        <button type="submit" class="btn btn-green" style="width:100%;">
+            Send
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

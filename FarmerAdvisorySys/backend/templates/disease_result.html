@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Result</title>
+</head>
+<body>
+
+<h2>Disease Prediction Result</h2>
+
+<img src="{{ url_for('static', filename='uploads/' + image) }}" width="300">
+
+<h3>Disease Detected: {{ disease }}</h3>
+
+<a href="/disease">Check another image</a>
+
+</body>
+</html>

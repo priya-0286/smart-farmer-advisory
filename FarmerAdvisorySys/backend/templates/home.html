@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farmer Advisory System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">AgroVision</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/crop">Crop</a></li>
+        <li><a href="/disease">Disease</a></li>
+        <li><a href="/chatbot">Chatbot</a></li>
+        <li><a href="/schemes">Schemes</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color:green; text-align:center;">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Welcome {{ name or "Farmer" }} 👨‍🌾</h1>
+    <p>AI-Based Smart Advisory System for Modern Agriculture</p>
+
+    <a href="/crop">
+        <button class="btn btn-blue">Get Crop Recommendation</button>
+    </a>
+
+    <a href="/disease">
+        <button class="btn btn-green">Check Plant Disease</button>
+    </a>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+
+    <a href="/crop" style="text-decoration:none; color:inherit;">
+        <div class="feature-card">
+            <h3>🌱 Crop Recommendation</h3>
+            <p>Get best crop suggestion based on soil & climate.</p>
+        </div>
+    </a>
+
+    <a href="/disease" style="text-decoration:none; color:inherit;">
+        <div class="feature-card">
+            <h3>🦠 Disease Prediction</h3>
+            <p>Upload leaf image & detect plant disease instantly.</p>
+        </div>
+    </a>
+
+    <a href="/chatbot" style="text-decoration:none; color:inherit;">
+        <div class="feature-card">
+            <h3>🤖 Farmer Chatbot</h3>
+            <p>Ask agriculture related questions anytime.</p>
+        </div>
+    </a>
+
+    <a href="/schemes" style="text-decoration:none; color:inherit;">
+        <div class="feature-card">
+            <h3>🏛 Government Schemes</h3>
+            <p>Explore farmer welfare & subsidy schemes.</p>
+        </div>
+    </a>
+
+</section>
+
+</body>
+</html>
